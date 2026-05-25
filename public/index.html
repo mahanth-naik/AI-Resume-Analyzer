@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Resume Analyzer & ATS Checker</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="hero-card auth-card" id="auth-card">
+        <div class="brand-bar">
+          <div>
+            <h1>Resume Analyzer</h1>
+            <p>Secure ATS scoring and keyword insights.</p>
+          </div>
+          <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="tab-login" class="active">Login</button>
+          <button id="tab-register">Register</button>
+        </div>
+
+        <div class="auth-forms">
+          <form id="login-form" class="auth-form active">
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="you@example.com" required />
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+            <button type="submit" class="btn btn-primary">Log In</button>
+          </form>
+
+          <form id="register-form" class="auth-form">
+            <label>Name</label>
+            <input type="text" id="register-name" placeholder="Jane Doe" required />
+            <label>Email</label>
+            <input type="email" id="register-email" placeholder="you@example.com" required />
+            <label>Password</label>
+            <input type="password" id="register-password" placeholder="••••••••" required />
+            <button type="submit" class="btn btn-primary">Create Account</button>
+          </form>
+        </div>
+
+        <div id="auth-message" class="form-message"></div>
+      </div>
+
+      <div class="dashboard-shell hidden" id="dashboard-shell">
+        <aside class="sidebar">
+          <div class="brand-logo">AI Resume Analyzer</div>
+          <nav>
+            <button class="nav-button active" data-view="overview">Overview</button>
+            <button class="nav-button" data-view="analysis">Run Analysis</button>
+            <button class="nav-button" data-view="history">History</button>
+            <button class="nav-button" data-view="profile">Profile</button>
+          </nav>
+          <button class="btn btn-muted" id="logout-btn">Log Out</button>
+        </aside>
+
+        <main class="dashboard-main">
+          <header class="dash-header">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2 id="dashboard-welcome">Welcome back</h2>
+            </div>
+            <div class="stat-card mini-card">
+              <span>Latest ATS Score</span>
+              <strong id="latest-score">—</strong>
+            </div>
+          </header>
+
+          <section id="view-overview" class="dashboard-view active">
+            <div class="stats-grid">
+              <article class="stat-card">
+                <span>Total Analyses</span>
+                <div class="metric-value" id="stat-total-analyses">0</div>
+              </article>
+              <article class="stat-card">
+                <span>Highest ATS Score</span>
+                <div class="metric-value" id="stat-highest-score">0%</div>
+              </article>
+              <article class="stat-card">
+                <span>Average ATS Score</span>
+                <div class="metric-value" id="stat-average-score">0%</div>
+              </article>
+              <article class="stat-card">
+                <span>Latest Resume Analyzed</span>
+                <div class="metric-value" id="stat-latest-resume">—</div>
+              </article>
+            </div>
+            <div class="grid-3">
+              <article class="metric-card">
+                <h3>ATS Compatibility</h3>
+                <p>Realtime skill matching performance.</p>
+                <div class="metric-value" id="overview-score">0%</div>
+              </article>
+              <article class="metric-card">
+                <h3>Resume Strength</h3>
+                <p>How complete your profile appears.</p>
+                <div class="metric-value" id="overview-strength">0%</div>
+              </article>
+              <article class="metric-card">
+                <h3>Saved Reports</h3>
+                <p>Your previous analyses.</p>
+                <div class="metric-value" id="overview-count">0</div>
+              </article>
+            </div>
+            <div class="dashboard-panel">
+              <h3>Quick start</h3>
+              <p>Upload your resume PDF, paste a job description, and generate an ATS compatibility score with actionable improvements.</p>
+              <button class="btn btn-primary" data-view="analysis">Start Analysis</button>
+            </div>
+          </section>
+
+          <section id="view-analysis" class="dashboard-view hidden">
+            <div class="grid-2">
+              <div class="panel large-panel">
+                <h3>Upload Resume</h3>
+                <div id="upload-area" class="upload-area">
+                  <p>Drag & drop your resume here or click to select</p>
+                  <div class="upload-meta">
+                    <span id="selected-file-name" class="selected-file">No file selected</span>
+                    <span id="upload-success-indicator" class="success hidden">✔ Selected</span>
+                  </div>
+                  <input type="file" id="resume-input" accept="application/pdf" hidden />
+                </div>
+                <p class="hint">Accepted format: PDF. Max file size: 5MB.</p>
+                <div class="field-group">
+                  <label>Job Description</label>
+                  <textarea id="job-description" rows="8" placeholder="Paste the job posting here..."></textarea>
+                </div>
+                <button class="btn btn-primary" id="run-analysis-btn">Analyze Resume</button>
+                <div id="analysis-message" class="form-message"></div>
+              </div>
+
+              <div class="panel small-panel">
+                <h3>Analysis Summary</h3>
+                <div class="progress-block">
+                  <span>ATS Score</span>
+                  <div class="progress-bar"><div id="score-bar" class="progress-fill"></div></div>
+                  <strong id="score-label">0</strong>
+                </div>
+                <div class="progress-block">
+                  <span>Match Accuracy</span>
+                  <div class="progress-bar"><div id="match-bar" class="progress-fill"></div></div>
+                  <strong id="match-label">0%</strong>
+                </div>
+                <div class="progress-block">
+                  <span>Strength Meter</span>
+                  <div class="progress-bar"><div id="strength-bar" class="progress-fill"></div></div>
+                  <strong id="strength-label">0%</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="analysis-results hidden" id="analysis-results">
+              <div class="grid-2">
+                <div class="panel">
+                  <h4>Matched Skills</h4>
+                  <ul id="matched-list" class="insight-list"></ul>
+                </div>
+                <div class="panel">
+                  <h4>Missing Skills</h4>
+                  <ul id="missing-list" class="insight-list"></ul>
+                </div>
+              </div>
+              <div class="panel">
+                <h4>Improvement Suggestions</h4>
+                <p id="suggestions-text"></p>
+              </div>
+            </div>
+          </section>
+
+          <section id="view-history" class="dashboard-view hidden">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Analysis History</h3>
+                <input id="history-search" type="text" placeholder="Search by keywords or score" />
+              </div>
+              <div id="history-list" class="history-list"></div>
+            </div>
+          </section>
+
+          <section id="view-profile" class="dashboard-view hidden">
+            <div class="panel profile-panel">
+              <h3>Your Profile</h3>
+              <div class="profile-grid">
+                <div class="profile-card">
+                  <span>Name</span>
+                  <strong id="profile-name">—</strong>
+                </div>
+                <div class="profile-card">
+                  <span>Email</span>
+                  <strong id="profile-email">—</strong>
+                </div>
+                <div class="profile-card">
+                  <span>Member since</span>
+                  <strong id="profile-joined">—</strong>
+                </div>
+                <div class="profile-card">
+                  <span>Total Analyses</span>
+                  <strong id="profile-total-analyses">0</strong>
+                </div>
+                <div class="profile-card">
+                  <span>Highest ATS Score</span>
+                  <strong id="profile-highest-score">0%</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

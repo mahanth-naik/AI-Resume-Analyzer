@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+uploads/
+database.sqlite
+sample.pdf
+*.log
