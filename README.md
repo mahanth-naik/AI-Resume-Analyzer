@@ -1,52 +1,151 @@
-# AI Resume Analyzer & ATS Checker
+# AI Analyzer – ATS Resume Analyzer
 
-A full-stack web application that enables users to upload resume PDFs, paste job descriptions, and receive an ATS compatibility analysis.
+A full-stack ATS (Applicant Tracking System) Resume Analyzer built with NestJS, TypeScript, SQLite, and JWT Authentication.
+
+Users can upload resume PDFs, compare them against job descriptions, and receive ATS compatibility insights including skill matching, keyword detection, and resume analysis history.
+
+---
 
 ## Features
 
-- User registration and login with JWT authentication
-- Secure password hashing
-- Resume PDF upload and text extraction
-- ATS score calculation with skill matching and keyword detection
-- Dashboard with history, analysis details, and statistics
-- Responsive, modern frontend with dark mode
-- SQLite database integration
+- JWT Authentication (Register/Login)
+- Secure Password Hashing
+- Resume PDF Upload
+- PDF Text Extraction
+- ATS Score Calculation
+- Skill Matching Analysis
+- Keyword Detection
+- Missing Skills Identification
+- Analysis History Tracking
+- Dashboard Statistics
+- Responsive UI with Dark Mode
+- SQLite Database Integration
 
-## Folder structure
+---
 
-- `src/`: NestJS backend source
-- `public/`: frontend static HTML, CSS, JS assets
-- `uploads/`: uploaded resume files
-- `dist/`: compiled TypeScript output
+## Tech Stack
 
-## Setup
+### Backend
+- NestJS
+- TypeScript
+- JWT Authentication
+- bcrypt
+- Multer
+- SQLite
 
-1. Copy `.env.example` to `.env`.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the backend and frontend together:
-   ```bash
-   npm run start:dev
-   ```
-4. Open `http://localhost:3000` in your browser.
+### Frontend
+- HTML
+- CSS
+- JavaScript
 
-## Database
+### Database
+- SQLite
 
-SQLite is used by default. The file `database.sqlite` is created automatically when the server starts.
+---
 
-If you want to inspect schema or seed data, use the `src/database-schema.sql` file as a reference.
+## Project Structure
+
+```text
+src/          NestJS backend source
+public/       Frontend assets (HTML, CSS, JS)
+uploads/      Uploaded resume PDFs
+dist/         Compiled TypeScript build
+```
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mahanth-naik/AI-Resume-Analyzer.git
+cd AI-Resume-Analyzer
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create environment file:
+
+```bash
+cp .env.example .env
+```
+
+Start development server:
+
+```bash
+npm run start:dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+---
 
 ## API Endpoints
 
-- `POST /auth/register`
-- `POST /auth/login`
-- `POST /resume/upload`
-- `POST /analysis/run`
-- `GET /analysis/history`
-- `GET /analysis/:id`
+### Authentication
 
-## Notes
+```http
+POST /auth/register
+POST /auth/login
+```
 
-The frontend communicates with the backend API using JWT tokens stored in `localStorage`. The backend serves the static frontend from the `public` folder.
+### Resume
+
+```http
+POST /resume/upload
+```
+
+### Analysis
+
+```http
+POST /analysis/run
+GET /analysis/history
+GET /analysis/:id
+```
+
+---
+
+## Database
+
+SQLite is used as the default database.
+
+The database file:
+
+```text
+database.sqlite
+```
+
+is automatically created when the application starts.
+
+Reference schema:
+
+```text
+src/database-schema.sql
+```
+
+---
+
+## Future Improvements
+
+- Job Description Matching Score
+- AI Resume Suggestions
+- Resume Section Analysis
+- Resume Rewriter
+- Interview Question Generator
+- Cover Letter Generator
+- Advanced Analytics Dashboard
+
+---
+
+## Author
+
+Mahanth Naik
