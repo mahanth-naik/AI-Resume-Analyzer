@@ -149,3 +149,5 @@ src/database-schema.sql
 ## Author
 
 Mahanth Naik
+
+GitHub: https://github.com/mahanth-naik
